@@ -1,0 +1,12 @@
+header{
+    display: flex;
+    gap: 11px;
+    padding-left: 120px;
+    padding-top: 76px;
+    align-items: center;
+
+
+    & h4{
+        letter-spacing: -4%;
+    }
+}
