@@ -1,0 +1,28 @@
+/* modificador do .button: seta cutucando pra direita (uns taps) */
+.button-arrow .button__icon {
+    animation: button-arrow-nudge 1.6s ease-in-out infinite;
+}
+
+/* dois taps pra direita, depois descansa */
+@keyframes button-arrow-nudge {
+    0%,
+    40%,
+    100% {
+        transform: translateX(0);
+    }
+    10%,
+    30% {
+        transform: translateX(4px);
+    }
+    20% {
+        transform: translateX(0);
+    }
+}
+
+/* respeita quem prefere menos movimento
+   (precisa repetir aqui: a regra base tem specificity menor e não venceria) */
+@media (prefers-reduced-motion: reduce) {
+    .button-arrow .button__icon {
+        animation: none;
+    }
+}

@@ -36,11 +36,9 @@
     animation: button-border-spin 3s linear infinite;
 }
 
-/* ícone default: seta cutucando pra direita (uns taps) */
 .button__icon {
     display: inline-block;
     flex-shrink: 0;
-    animation: button-icon-nudge 1.6s ease-in-out infinite;
 }
 
 /* borda varrendo o perímetro */
@@ -50,26 +48,9 @@
     }
 }
 
-/* dois taps pra direita, depois descansa */
-@keyframes button-icon-nudge {
-    0%,
-    40%,
-    100% {
-        transform: translateX(0);
-    }
-    10%,
-    30% {
-        transform: translateX(4px);
-    }
-    20% {
-        transform: translateX(0);
-    }
-}
-
 /* respeita quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
-    .button:hover,
-    .button__icon {
+    .button:hover {
         animation: none;
     }
 }
