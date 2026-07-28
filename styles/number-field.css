@@ -1,0 +1,54 @@
+.number-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.number-field__label {
+    font: var(--label-sm);
+    color: var(--content-primary);
+}
+
+.number-field__control {
+    padding: 4px 8px;
+    background-color: var(--background-secondary);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: border-color 0.2s ease;
+}
+
+/* hover */
+.number-field__control:hover {
+    border-color: var(--content-tertiary);
+}
+
+/* active (pronto pra receber valor) */
+.number-field__control:focus-within {
+    border-color: var(--content-brand);
+}
+
+.number-field__input {
+    width: 100%;
+    font: var(--display-sm);
+    color: var(--content-primary);
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+.number-field__input::placeholder {
+    font: var(--display-sm);
+    color: var(--content-secondary);
+}
+
+/* remove as setinhas do input number */
+.number-field__input::-webkit-outer-spin-button,
+.number-field__input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.number-field__input {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
