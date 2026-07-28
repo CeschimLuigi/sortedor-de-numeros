@@ -1,0 +1,48 @@
+.toggle {
+    display: inline-flex;
+    cursor: pointer;
+}
+
+/* input real escondido, mas acessível (foco/teclado seguem funcionando) */
+.toggle__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.toggle__track {
+    display: inline-flex;
+    align-items: center;
+    width: 30px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--background-tertiary); /* default */
+    transition: background 0.2s ease;
+}
+
+.toggle__knob {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--content-primary);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* dropshadow bem suave */
+    transition: transform 0.2s ease;
+}
+
+/* active: fundo gradiente + knob desliza pra direita */
+.toggle__input:checked + .toggle__track {
+    background: var(--gradient-background);
+}
+
+.toggle__input:checked + .toggle__track .toggle__knob {
+    /* 30 (trilha) - 3 - 3 (padding) - 14 (knob) = 10px de curso */
+    transform: translateX(10px);
+}
+
+/* foco por teclado */
+.toggle__input:focus-visible + .toggle__track {
+    outline: 2px solid var(--content-brand);
+    outline-offset: 2px;
+}
