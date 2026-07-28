@@ -1,0 +1,21 @@
+:root {
+    /* Figma 1366: conteúdo 1098px, margem 134px de cada lado.
+       max-width = 1098 + 2×gutter (24px) = 1146px → conteúdo fica exato em 1098
+       e as margens de 134px surgem sozinhas do margin-inline: auto em telas ≥ 1146. */
+    --container-max: 71.625rem;  /* 1146px */
+    --container-gutter: 1.5rem;  /* 24px — respiro só quando a tela encolhe */
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;         /* centraliza o bloco no meio da tela */
+    padding-inline: var(--container-gutter); /* respiro pros lados não colarem */
+}
+
+/* mobile: respiro maior */
+@media (width < 48em) { /* 768px */
+    :root {
+        --container-gutter: 2.25rem; /* 36px */
+    }
+}
