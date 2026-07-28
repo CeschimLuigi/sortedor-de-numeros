@@ -6,23 +6,21 @@
     <link rel="stylesheet" href="./styles/index.css">
     <title>Sorteador</title>
 </head>
-<body style="display:flex; flex-direction:column; gap:32px; align-items:center; padding:64px;">
+<body style="display:flex; flex-direction:column; gap:24px; align-items:center; padding:64px;">
 
-    <!-- default (desmarcado) -->
-    <label class="toggle">
-        <input class="toggle__input" type="checkbox">
-        <span class="toggle__track">
-            <span class="toggle__knob"></span>
-        </span>
-    </label>
+    <!-- passe o mouse por cima (hover) pra ver a borda gradiente -->
 
-    <!-- active (marcado) -->
-    <label class="toggle">
-        <input class="toggle__input" type="checkbox" checked>
-        <span class="toggle__track">
-            <span class="toggle__knob"></span>
-        </span>
-    </label>
+    <!-- default: seta cutucando pra direita -->
+    <button class="button" type="button">
+        Sortear
+        <img class="button__icon" src="./assets/icons/Frame-1.svg" alt="">
+    </button>
+
+    <!-- variante again: ícone girando -->
+    <button class="button button-again" type="button">
+        Sortear novamente
+        <img class="button__icon" src="./assets/icons/Frame.svg" alt="">
+    </button>
 
 </body>
 </html>

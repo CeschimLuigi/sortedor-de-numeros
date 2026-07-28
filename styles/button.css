@@ -1,0 +1,75 @@
+/* ângulo animável da borda cônica */
+@property --button-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px;
+    border: 1.6px solid transparent;
+    border-radius: 8px;
+    font: var(--label-md);
+    color: var(--content-primary);
+    background-color: var(--background-tertiary); /* default */
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+/* hover: fundo secondary + borda gradiente de 1.6px girando */
+.button:hover {
+    background:
+        linear-gradient(var(--background-secondary), var(--background-secondary)) padding-box,
+        conic-gradient(
+            from var(--button-angle),
+            var(--accent-blue),
+            var(--accent-green),
+            var(--accent-lime),
+            var(--accent-red),
+            var(--accent-pink),
+            var(--accent-blue)
+        ) border-box;
+    animation: button-border-spin 3s linear infinite;
+}
+
+/* ícone default: seta cutucando pra direita (uns taps) */
+.button__icon {
+    display: inline-block;
+    flex-shrink: 0;
+    animation: button-icon-nudge 1.6s ease-in-out infinite;
+}
+
+/* borda varrendo o perímetro */
+@keyframes button-border-spin {
+    to {
+        --button-angle: 360deg;
+    }
+}
+
+/* dois taps pra direita, depois descansa */
+@keyframes button-icon-nudge {
+    0%,
+    40%,
+    100% {
+        transform: translateX(0);
+    }
+    10%,
+    30% {
+        transform: translateX(4px);
+    }
+    20% {
+        transform: translateX(0);
+    }
+}
+
+/* respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    .button:hover,
+    .button__icon {
+        animation: none;
+    }
+}

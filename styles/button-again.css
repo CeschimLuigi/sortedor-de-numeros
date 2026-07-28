@@ -1,0 +1,19 @@
+/* modificador do .button: ícone gira em vez de cutucar */
+.button-again .button__icon {
+    animation: button-again-icon-spin 2s linear infinite;
+}
+
+/* ícone girando */
+@keyframes button-again-icon-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* respeita quem prefere menos movimento
+   (precisa repetir aqui: a regra base tem specificity menor e não venceria) */
+@media (prefers-reduced-motion: reduce) {
+    .button-again .button__icon {
+        animation: none;
+    }
+}
