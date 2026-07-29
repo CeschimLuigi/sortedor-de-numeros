@@ -1,24 +1,35 @@
 .animation-number {
     position: relative;
     display: grid;
-    place-items: center;      /* centraliza o número */
-    width: 84px;
-    height: 100px;
-    border-radius: 16px;
-    overflow: hidden;         /* recorta o gradiente girando no formato do card */
+    place-items: center;      /* número no centro */
+    width: 60px;
+    height: 60px;
+    /* entrada: cai de cima girando (roda uma vez ao aparecer) */
+    animation: animation-number-enter 0.6s ease-out both;
 }
 
-/* camada que gira (o fundo). MAIOR que o card pra não vazar nos cantos */
+/* cascata: cada card entra um pouco depois do anterior */
+.animation-number:nth-child(1) { animation-delay: 0s; }
+.animation-number:nth-child(2) { animation-delay: 0.08s; }
+.animation-number:nth-child(3) { animation-delay: 0.16s; }
+.animation-number:nth-child(4) { animation-delay: 0.24s; }
+.animation-number:nth-child(5) { animation-delay: 0.32s; }
+.animation-number:nth-child(6) { animation-delay: 0.4s; }
+.animation-number:nth-child(7) { animation-delay: 0.48s; }
+.animation-number:nth-child(8) { animation-delay: 0.56s; }
+
+/* a FORMA (squircle roxo) que gira */
 .animation-number::before {
     content: "";
     position: absolute;
-    inset: -50%;
+    inset: 0;
     z-index: 0;
-    background: var(--gradient-background);
+    background-color: var(--background-brand);
+    border-radius: 30%;
     animation: animation-number-spin 3s linear infinite;
 }
 
-/* o número: estático, sempre na frente do giro */
+/* o número: estático (sempre em pé), por cima da forma girando */
 .animation-number span {
     position: relative;
     z-index: 1;
@@ -32,8 +43,21 @@
     }
 }
 
+/* entrada: de cima pra baixo, girando meia-volta e surgindo */
+@keyframes animation-number-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-40px) rotate(-180deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
 /* respeita quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
+    .animation-number,
     .animation-number::before {
         animation: none;
     }

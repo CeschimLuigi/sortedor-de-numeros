@@ -48,7 +48,9 @@
 
 }
 .content-form{
-    display: flex;
+    /* DEIXAR NONE APENAS PARA VISUALIZACAO[LEMBRAR DE DEIXAR FLEX] */
+
+    display: none;
     flex-direction: column;
     gap: 40px;
 
@@ -86,6 +88,28 @@
     }
 }
 
+.display-result{
+    /* DEIXAR NONE APENAS PARA VISUALIZACAO[LEMBRAR DE DEIXAR FLEX] */
+
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    & .result-title{
+        & h2{
+            font: var(--label-md);
+        }
+        & p{
+            font: var(--overline);
+        }
+    }
+
+    /* o layout dos números vem do componente .carousel */
+
+}
+
+
+
 @media (width < 80em) {   /* 1280px — o breakpoint que vocês já definiram */
     .container-wrapper {
         flex-direction: column;   /* empilha os blocos */
@@ -101,7 +125,6 @@
     /* ordem no mobile: título → form → FAQ */
     .content-header {
         order: 1;
-        align-items: center;
         text-align: center;
     }
 
@@ -122,6 +145,11 @@
             align-items: center;
         }
     }
+
+    .display-result{
+        order: 2;
+    }
+
 
     .questions {
         order: 3;

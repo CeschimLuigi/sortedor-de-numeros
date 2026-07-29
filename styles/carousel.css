@@ -1,0 +1,16 @@
+.carousel {
+    display: flex;
+    gap: 20px;
+    max-width: 320px;              /* mostra ~3-4 cards por vez */
+    margin-inline: auto;           /* centraliza o carrossel */
+    overflow-x: auto;              /* rola na horizontal */
+    scroll-snap-type: x mandatory; /* encaixa em cada card ao soltar */
+    scroll-behavior: smooth;
+    padding: 20px;                 /* respiro nos 4 lados (cantos do card girando cabem aqui) */
+}
+
+/* cada item do carrossel */
+.carousel > * {
+    flex: 0 0 auto;            /* NÃO encolhe → é o que força a rolagem */
+    scroll-snap-align: center; /* ponto onde o card encaixa */
+}
