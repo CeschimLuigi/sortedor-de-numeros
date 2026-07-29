@@ -68,6 +68,7 @@
 
 
     & form{
+        width: 100%;
         display: flex;
         flex-direction: column;
         gap: 20px;
@@ -82,5 +83,47 @@
         }
 
 
+    }
+}
+
+@media (width < 80em) {   /* 1280px — o breakpoint que vocês já definiram */
+    .container-wrapper {
+        flex-direction: column;   /* empilha os blocos */
+        gap: 48px;                /* 108px empilhado fica exagerado */
+    }
+
+    /* dissolve o .content: header e questions viram itens diretos do
+       .container-wrapper, permitindo reordenar o FAQ pra baixo do form */
+    .content {
+        display: contents;
+    }
+
+    /* ordem no mobile: título → form → FAQ */
+    .content-header {
+        order: 1;
+        align-items: center;
+        text-align: center;
+    }
+
+    .content-form {
+        order: 2;
+        align-items: center;
+
+        & .title-form {
+            & h2 {
+                text-align: center;
+            }
+            & p {
+                text-align: center;
+            }
+        }
+
+        & form {
+            align-items: center;
+        }
+    }
+
+    .questions {
+        order: 3;
     }
 }

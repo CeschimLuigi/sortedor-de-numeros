@@ -4,6 +4,8 @@
        e as margens de 134px surgem sozinhas do margin-inline: auto em telas ≥ 1146. */
     --container-max: 71.625rem;  /* 1146px */
     --container-gutter: 1.5rem;  /* 24px — respiro só quando a tela encolhe */
+
+    --mobile-query:1280px;
 }
 
 .container {
@@ -18,5 +20,9 @@
 @media (width < 48em) { /* 768px */
     :root {
         --container-gutter: 36px; /* 36px */
+    }
+
+    .container{
+        padding-bottom: 44px;
     }
 }
