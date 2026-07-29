@@ -1,0 +1,42 @@
+.content{
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+
+    & .content-header{
+        display: flex;
+        flex-direction: column;
+
+        gap: 12px;
+    }
+    & .questions{
+         display: flex;
+         flex-direction: column;
+         gap: 36px;
+       
+        & .items{
+            display: flex;
+            gap: 8px;
+
+            & .faq {
+                    & p:first-child{
+                        color: var(--content-brand);
+                    }
+                    & p:last-child{
+                        font: var(--paragraph-sm);
+                        
+                    }
+                }
+            }
+
+            & .faq-icon{
+                width: 20px;
+                height: 20px;
+                flex-shrink: 0;
+                background-color: var(--content-brand); /* cor do vetor */
+                mask: url(../assets/icons/Frame-2.svg) center / contain no-repeat;
+                -webkit-mask: url(../assets/icons/Frame-2.svg) center / contain no-repeat;
+            }
+        }
+
+    }

@@ -11,6 +11,7 @@
     max-width: var(--container-max);
     margin-inline: auto;         /* centraliza o bloco no meio da tela */
     padding-inline: var(--container-gutter); /* respiro pros lados não colarem */
+    padding-top: 89px;
 }
 
 /* mobile: respiro maior */
