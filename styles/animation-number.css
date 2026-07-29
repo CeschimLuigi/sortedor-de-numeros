@@ -1,0 +1,40 @@
+.animation-number {
+    position: relative;
+    display: grid;
+    place-items: center;      /* centraliza o número */
+    width: 84px;
+    height: 100px;
+    border-radius: 16px;
+    overflow: hidden;         /* recorta o gradiente girando no formato do card */
+}
+
+/* camada que gira (o fundo). MAIOR que o card pra não vazar nos cantos */
+.animation-number::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    z-index: 0;
+    background: var(--gradient-background);
+    animation: animation-number-spin 3s linear infinite;
+}
+
+/* o número: estático, sempre na frente do giro */
+.animation-number span {
+    position: relative;
+    z-index: 1;
+    font: var(--display-sm);
+    color: var(--color-inverse);
+}
+
+@keyframes animation-number-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    .animation-number::before {
+        animation: none;
+    }
+}
