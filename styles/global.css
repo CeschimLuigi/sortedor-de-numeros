@@ -111,3 +111,6 @@ img {
     max-width: 100%;
     display: block;
 }
+fieldset{
+    border-style: none;
+}

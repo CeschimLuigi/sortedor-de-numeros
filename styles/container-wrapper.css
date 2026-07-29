@@ -1,3 +1,10 @@
+.container-wrapper{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 108px;
+}
+
 .content{
     display: flex;
     flex-direction: column;
@@ -39,4 +46,41 @@
             }
         }
 
+}
+.content-form{
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    & .title-form{
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+
+        & h2{
+            font: var(--label-md);
+        }
+
+        & p{
+            font: var(--paragraph-lg);
+        }
     }
+
+
+    & form{
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        & .numbers{
+            display: flex;
+            gap: 12px;
+            
+        }
+        & button{
+            margin-top: 20px;
+        }
+
+
+    }
+}

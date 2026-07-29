@@ -1,6 +1,7 @@
 .toggle {
     display: inline-flex;
     cursor: pointer;
+    gap: 8px;
 }
 
 /* input real escondido, mas acessível (foco/teclado seguem funcionando) */

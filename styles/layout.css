@@ -8,7 +8,7 @@
 
 .container {
     width: 100%;
-    max-width: var(--container-max);
+    max-width: 1146px;
     margin-inline: auto;         /* centraliza o bloco no meio da tela */
     padding-inline: var(--container-gutter); /* respiro pros lados não colarem */
     padding-top: 89px;
@@ -17,6 +17,6 @@
 /* mobile: respiro maior */
 @media (width < 48em) { /* 768px */
     :root {
-        --container-gutter: 2.25rem; /* 36px */
+        --container-gutter: 36px; /* 36px */
     }
 }

@@ -12,10 +12,11 @@
         <h4>Numbers</h4>
     </header>
     <section class="container">
+        <div class="container-wrapper">
         <div class="content">
             <div class="content-header">
                 <span>Online - gratuito</span>
-                <h1>Sorteador <br> de números</h1>
+                <h1>Sorteador <br >de números</h1>
             </div>
             <div class="questions">
                 <div class="items">
@@ -35,7 +36,51 @@
 
             </div>
         </div>
-        <div class="content-form"></div>
+        <div class="content-form">
+            <div class="title-form">
+                <h2>Quero sortear:</h2>
+                <p>Defina o intervalo e a quantidade de números, clique em "Sortear" e veja os resultados na tela. É rápido e fácil!</p>
+            </div>
+            <form >
+                <fieldset class="numbers">
+                    <div class="number-field">
+                        <label class="number-field__label" for="quantidade">Números</label>
+                        <div class="number-field__control">
+                            <input class="number-field__input" id="quantidade" name="quantidade" type="number" placeholder="100">
+                            <div class="number-field__caret"></div>
+                        </div>
+                    </div>
+                    <div class="number-field">
+                        <label class="number-field__label" for="minimo">De</label>
+                        <div class="number-field__control">
+                            <input class="number-field__input" id="minimo" name="minimo" type="number" placeholder="1">
+                            <div class="number-field__caret"></div>
+                        </div>
+                    </div>
+                    <div class="number-field">
+                        <label class="number-field__label" for="maximo">Até</label>
+                        <div class="number-field__control">
+                            <input class="number-field__input" id="maximo" name="maximo" type="number" placeholder="100">
+                            <div class="number-field__caret"></div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <label class="toggle">
+                    <input class="toggle__input" type="checkbox" name="nao_repetir" aria-label="Não repetir números">
+                    <span class="toggle__track">
+                        <span class="toggle__knob"></span>
+                    </span>
+                        Não repetir
+                </label>
+
+                <button class="button button-arrow" type="submit">
+                    Sortear
+                    <img class="button__icon" src="./assets/icons/Frame-1.svg" alt="">
+                </button>
+            </form>
+        </div>
+        </div>
     </section>
     
 
