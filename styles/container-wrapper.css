@@ -48,9 +48,8 @@
 
 }
 .content-form{
-    /* DEIXAR NONE APENAS PARA VISUALIZACAO[LEMBRAR DE DEIXAR FLEX] */
 
-    display: none;
+    display: flex;
     flex-direction: column;
     gap: 40px;
 
@@ -89,7 +88,6 @@
 }
 
 .display-result{
-    /* DEIXAR NONE APENAS PARA VISUALIZACAO[LEMBRAR DE DEIXAR FLEX] */
 
     display: flex;
     flex-direction: column;
@@ -98,9 +96,13 @@
     & .result-title{
         & h2{
             font: var(--label-md);
+            text-align: center;
+
         }
         & p{
             font: var(--overline);
+            text-align: center;
+
         }
     }
 
